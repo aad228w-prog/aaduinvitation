@@ -1,0 +1,159 @@
+/* best wishes */
+.wish {
+  padding: 10% 6% 14%;
+  text-align: center;
+}
+.wish h2 {
+  margin: 0 0 20px;
+  color: #a85a00;
+  font-size: clamp(20px, 5.4vw, 30px);
+  line-height: 1.35;
+}
+.wbox,
+#wl {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.wbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(255, 244, 216, 0.9));
+  border: 1px solid rgba(217, 130, 0, 0.5);
+  box-shadow: 0 12px 26px rgba(160, 110, 0, 0.2);
+}
+.wbox input,
+.wbox textarea {
+  font: inherit;
+  font-size: 16px;
+  color: #2b211c;
+  background: #fff;
+  border: 1px solid rgba(217, 130, 0, 0.4);
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.wbox button {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(217, 130, 0, 0.6);
+  background: #fff;
+  color: #8a4a06;
+}
+.wbox #ws {
+  background: linear-gradient(180deg, #f9bb45, #d98200);
+  color: #fff;
+  border: 0;
+}
+.wbox button[hidden] {
+  display: none;
+}
+.wbox button:disabled {
+  opacity: 0.6;
+}
+.wbox :focus-visible {
+  outline: 2px solid #a85a00;
+  outline-offset: 2px;
+}
+#wx {
+  margin: 0;
+  font-size: 13px;
+  color: #8a4a06;
+  min-height: 1em;
+}
+#wl {
+  list-style: none;
+  padding: 0;
+  margin-top: 18px;
+  text-align: left;
+}
+#wl li {
+  margin-bottom: 10px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(217, 130, 0, 0.25);
+  overflow-wrap: anywhere;
+}
+#wl b {
+  display: block;
+  color: #a85a00;
+}
+#wl li.own {
+  position: relative;
+  padding-right: 56px;
+}
+#wl .wdel {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #a12b12;
+  background: none;
+  border: 1px solid rgba(161, 43, 18, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+}
+#wl span {
+  white-space: pre-wrap;
+  color: #2b211c;
+}
+
+/* Send wishes: hover and pressed states */
+html .wbox #ws {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(217, 130, 0, 0.28);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+html .wbox #ws::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  html .wbox #ws:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(217, 130, 0, 0.45);
+    filter: brightness(1.05);
+  }
+  html .wbox #ws:hover:not(:disabled)::after {
+    left: 125%;
+    transition: left 0.7s ease;
+  }
+}
+html .wbox #ws:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    0 2px 6px rgba(217, 130, 0, 0.35),
+    inset 0 3px 8px rgba(120, 60, 0, 0.3);
+  filter: brightness(0.94);
+  transition-duration: 0.08s;
+}

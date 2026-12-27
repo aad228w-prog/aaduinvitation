@@ -1,0 +1,1141 @@
+/* ======================================================================
+   MOTION LAYER — additive only. Every rule is scoped to html.mo, which is
+   switched on only when the browser supports it and the visitor has not
+   asked for reduced motion. Nothing here changes colours, fonts, sizes or
+   layout at rest; it only animates how things arrive and respond.
+   ====================================================================== */
+html.mo {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease2: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- hidden start states (revealed by JS adding .go) ---------- */
+html.mo .intro > *,
+html.mo .outro > *,
+html.mo .sign > b,
+html.mo .sign > span,
+html.mo .cdt,
+html.mo .cd > div,
+html.mo .card .in > *,
+html.mo .band h1,
+html.mo .rv {
+  opacity: 0;
+}
+html.mo .rv,
+html.mo .rv.on {
+  transform: none;
+  transition: none;
+}
+html.mo .intro > *,
+html.mo .outro > * {
+  transform: none !important;
+  transition: none !important;
+}
+html.mo .intro.rv,
+html.mo .outro.rv,
+html.mo .sign.rv,
+html.mo .cdw.rv {
+  opacity: 1;
+}
+html.mo .band:not(.go) {
+  opacity: 0;
+}
+html.mo .sign:not(.go)::before {
+  opacity: 0;
+}
+
+/* finished elements return to their exact original, untouched state */
+html.mo .mdone {
+  animation: none !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+/* ---------- 1 · entrance choreography ---------- */
+html.mo .lang {
+  transform-origin: 100% 0;
+  transition: scale 0.7s var(--ease);
+  animation: mPill 1.1s var(--ease) 0.55s both;
+}
+html.mo .lang.cmp {
+  scale: 0.94;
+}
+
+html.mo .intro > .go,
+html.mo .outro > .go,
+html.mo .sign > .go,
+html.mo .cdt.go,
+html.mo .card .in > .go {
+  animation: mWipeUp 1.15s var(--ease) var(--d, 0ms) both;
+}
+html.mo.mt .intro > .go,
+html.mo.mt .outro > .go,
+html.mo.mt .sign > .go,
+html.mo.mt .cdt.go,
+html.mo.mt .card .in > .go {
+  animation-name: mWipeUpL;
+}
+html.mo .intro > .orn.go {
+  animation: mOrn 1s var(--ease) var(--d, 0ms) both;
+}
+html.mo .orn.go::before,
+html.mo .orn.go::after {
+  animation: mLine 1.3s var(--ease) calc(var(--d, 0ms) + 260ms) both;
+}
+html.mo .card .in > .acts.go {
+  animation: mPop 0.95s var(--ease) var(--d, 0ms) both;
+}
+
+/* the name band opens like a curtain, then the name is drawn across */
+html.mo .band.go {
+  animation: mCurtain 1.4s var(--ease2) var(--d, 0ms) both;
+}
+html.mo .band h1.go {
+  animation: mName 1.5s var(--ease) var(--d, 0ms) both;
+}
+
+/* the portrait rises into view */
+html.mo .photo.go {
+  animation: mPhoto 2s var(--ease) var(--d, 0ms) both;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23000'%3E%3Ccircle cx='100' cy='100' r='52'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%280 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%2845 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%2890 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28135 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28180 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28225 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28270 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28315 100 100%29'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23000'%3E%3Ccircle cx='100' cy='100' r='52'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%280 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%2845 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%2890 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28135 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28180 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28225 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28270 100 100%29'/%3E%3Cellipse cx='100' cy='42' rx='22' ry='40' transform='rotate%28315 100 100%29'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-size: var(--fm, 340%) var(--fm, 340%);
+  mask-size: var(--fm, 340%) var(--fm, 340%);
+}
+html.mo .photo.rv {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+/* section heading: wipe across, ornament opens from the centre */
+html.mo h2.sec.go {
+  animation: mSec 1.25s var(--ease) var(--d, 0ms) both;
+}
+html.mo h2.sec.go::after {
+  animation: mOrnGrow 1.4s var(--ease) calc(var(--d, 0ms) + 520ms) both;
+}
+html.mo .sign.go::before {
+  animation: mOrnOpen 1.3s var(--ease) var(--d, 0ms) both;
+}
+
+/* highlighted names settle from gold into their final colour */
+html.mo .lineage.go b,
+html.mo .outro .line.go b {
+  animation: mHi 2s ease-out calc(var(--d, 0ms) + 650ms) both;
+}
+
+/* countdown tiles flip down one after another */
+html.mo .cd > div {
+  transform-origin: 50% 0;
+}
+html.mo .cd > div.go {
+  animation: mBox 1.15s var(--ease) var(--d, 0ms) both;
+}
+@media (hover: hover) {
+  html.mo .cd > div {
+    transition: translate 0.5s var(--ease);
+  }
+  html.mo .cd > div:hover {
+    translate: 0 -3px;
+  }
+}
+
+/* ---------- 2 · event cards: three different personalities ---------- */
+html.mo .card.rv,
+html.mo .card.rv:hover {
+  transform: perspective(1000px) translate3d(0, var(--ly, 0px), 0)
+    rotateX(calc(var(--rx, 0deg) + var(--srx, 0deg))) rotateY(var(--ry, 0deg))
+    skewY(var(--sk, 0deg));
+  transition: none;
+}
+html.mo .card.go:nth-of-type(1) {
+  animation: mCard1 1.5s var(--ease) var(--d, 0ms) both;
+}
+html.mo .card.go:nth-of-type(2) {
+  animation: mCard2 1.5s var(--ease) var(--d, 0ms) both;
+}
+html.mo .card.go:nth-of-type(3) {
+  animation: mCard3 1.5s var(--ease) var(--d, 0ms) both;
+}
+html.mo .card:nth-of-type(1) {
+  --gl: rgba(255, 240, 190, 0.55);
+}
+html.mo .card:nth-of-type(2) {
+  --gl: rgba(255, 206, 72, 0.5);
+}
+html.mo .card:nth-of-type(3) {
+  --gl: rgba(255, 255, 255, 0.62);
+}
+/* light that follows the cursor / finger across the card */
+html.mo .card::before {
+  content: '';
+  position: absolute;
+  inset: 14% 12%;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: var(--ga, 0);
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    var(--gl, rgba(255, 240, 190, 0.55)),
+    transparent 58%
+  );
+}
+/* layered depth: content drifts slightly against the tilt */
+html.mo .card .in {
+  translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -4px);
+}
+html.mo .card h3 {
+  translate: calc(var(--px, 0) * -3px) calc(var(--py, 0) * -3px);
+}
+
+/* ---------- 3 · buttons ---------- */
+html.mo .card a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    translate 0.55s var(--ease),
+    scale 0.3s var(--ease);
+}
+html.mo .card a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 70%
+    ) -130% 0/250% 100% no-repeat;
+  transition: background-position 0.9s var(--ease);
+}
+html.mo .card a:hover::after {
+  background-position: 130% 0;
+}
+html.mo .card a:active {
+  scale: 0.94;
+}
+html.mo .card a .rp {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(246, 162, 26, 0.38);
+  translate: -50% -50%;
+  scale: 0;
+  animation: mRip 0.75s var(--ease) forwards;
+}
+
+/* ---------- 4 · cursor / touch trigger effect ---------- */
+#mfx {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+.mcur,
+.mdot,
+.mhalo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.mcur,
+.mdot {
+  z-index: 31;
+}
+.mhalo {
+  z-index: -1;
+  width: 540px;
+  height: 540px;
+  margin: -270px 0 0 -270px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 200, 90, 0.24),
+    rgba(255, 200, 90, 0.09) 48%,
+    transparent 72%
+  );
+}
+.mcur::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 130, 0, 0.6);
+  background: rgba(246, 162, 26, 0);
+  transition:
+    scale 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s,
+    border-color 0.35s;
+}
+.mcur.hov::before {
+  scale: 1.8;
+  background: rgba(246, 162, 26, 0.14);
+  border-color: rgba(217, 130, 0, 0.85);
+}
+.mcur.cardo::before {
+  scale: 1.35;
+  background: rgba(246, 162, 26, 0.07);
+}
+.mcur.dn::before {
+  scale: 0.7;
+}
+.mdot::before {
+  content: '';
+  position: absolute;
+  left: -2.5px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d98200;
+}
+.mcur.on,
+.mdot.on,
+.mhalo.on {
+  opacity: 1;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes mPill {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes mWipeUp {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.6em;
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-40% -12% -40% -12%);
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+@keyframes mWipeUpL {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.6em;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-40% -12% -40% -12%);
+    translate: 0 0;
+  }
+}
+@keyframes mOrn {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes mLine {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mPop {
+  from {
+    opacity: 0;
+    scale: 0.82;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes mCurtain {
+  from {
+    opacity: 1;
+    clip-path: inset(50% 0 50% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mName {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    translate: 0 0.5em;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-30% -5% -30% -5%);
+    translate: 0 0;
+  }
+}
+@keyframes mPhoto {
+  from {
+    opacity: 1;
+    scale: 1.08;
+    -webkit-mask-size: 0 0;
+    mask-size: 0 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    -webkit-mask-size: var(--fm, 340%) var(--fm, 340%);
+    mask-size: var(--fm, 340%) var(--fm, 340%);
+  }
+}
+@keyframes mSec {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    translate: -26px 0;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-30% -5% -60% -5%);
+    translate: 0 0;
+  }
+}
+@keyframes mOrnGrow {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+@keyframes mOrnOpen {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes mHi {
+  from {
+    color: var(--gold);
+  }
+  to {
+    color: var(--ink-d);
+  }
+}
+@keyframes mBox {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-80deg) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(500px) rotateX(0deg) translateY(0);
+  }
+}
+@keyframes mCard1 {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 70px, 0) rotateX(22deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) skewY(0deg);
+  }
+}
+@keyframes mCard2 {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(-60px, 30px, 0) rotateY(24deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) skewY(0deg);
+  }
+}
+@keyframes mCard3 {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(60px, 30px, 0) rotateY(-24deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) skewY(0deg);
+  }
+}
+@keyframes mRip {
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+/* ---------- hanging pots: true pendulum swing (faster, mirrored, sine-smooth) ---------- */
+.matki {
+  animation:
+    drop 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    pendulum 3.2s linear 1.25s infinite;
+}
+.matki.r {
+  animation-delay: 0.15s, 1.4s;
+  animation-direction: normal, reverse;
+}
+@keyframes pendulum {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
+  }
+  25% {
+    transform: rotate(4.6deg);
+    animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
+  }
+  50% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
+  }
+  75% {
+    transform: rotate(-4.6deg);
+    animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* ---------- portrait: spring tilt, lift, moving light, deepening shadow ---------- */
+html.mo .photo img {
+  transition: filter 0.7s var(--ease);
+  transform-origin: 50% 85%;
+  animation:
+    bob 7s ease-in-out infinite,
+    kBreath 6s ease-in-out infinite;
+}
+
+/* living portrait: slow breathing + sway, glow that drifts against the cursor and brightens on hover */
+@keyframes kBreath {
+  0%,
+  100% {
+    scale: 1;
+    rotate: -0.5deg;
+  }
+  50% {
+    scale: 1.012;
+    rotate: 0.5deg;
+  }
+}
+
+/* ---------- card typography: clearer hierarchy, same typefaces, fits inside the frame ---------- */
+html main .card .in {
+  inset: 18% 19% 15.5%;
+}
+html main .card h3 {
+  font-size: 5cqw;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 1.18;
+  color: #c77300;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+html[lang='en'] main .card h3 {
+  font-size: 4.3cqw;
+  letter-spacing: -0.01em;
+}
+html main .card .d {
+  margin: 1cqw 0 0;
+  font-size: 3.7cqw;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #3a4043;
+}
+html[lang='en'] main .card .d {
+  font-size: 3.3cqw;
+  letter-spacing: 0.02em;
+}
+/* time: plain elegant text between two gold hairlines */
+html main .card .t {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqw;
+  margin: 1.3cqw 0 0;
+  font-size: clamp(13px, 4.2cqw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #8a4a06;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+html main .card .t::before,
+html main .card .t::after {
+  content: '';
+  flex: none;
+  height: 1px;
+  width: clamp(16px, 7cqw, 44px);
+  background: linear-gradient(90deg, transparent, #c47400);
+}
+html main .card .t::after {
+  background: linear-gradient(90deg, #c47400, transparent);
+}
+html[lang='en'] main .card .t {
+  font-size: clamp(12px, 3.6cqw, 20px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* venue: hotel name leads, city follows softer */
+html main .card .v {
+  margin: 1.2cqw 0 0;
+  font-size: 3.1cqw;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #6b7210;
+}
+html main .card .v::first-line {
+  font-size: 3.7cqw;
+  font-weight: 700;
+  color: #454c0c;
+}
+html[lang='en'] main .card .v {
+  font-size: 2.9cqw;
+}
+html[lang='en'] main .card .v::first-line {
+  font-size: 3.4cqw;
+}
+html main .acts {
+  margin-top: 1.6cqw;
+}
+html main .card a {
+  font-size: 3cqw;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.6cqw 3.2cqw;
+  color: #b86a00;
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(196, 116, 0, 0.6);
+}
+
+/* ---------- lamp-light that follows the reader ---------- */
+.mglow {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  width: min(120vw, 820px);
+  height: min(120vw, 820px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 196, 90, 0.3),
+    rgba(255, 196, 90, 0.1) 50%,
+    transparent 72%
+  );
+}
+
+/* ---------- opening: Punjabi mool-mantar line + Ganesh line, bigger pots ---------- */
+.top {
+  padding: 68px 3% 0;
+}
+.matki {
+  width: 19.5%;
+}
+.mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 7%;
+}
+.gan {
+  margin-top: 0;
+  flex: none;
+  width: 100%;
+  gap: 2%;
+}
+.gan img {
+  min-width: 22px;
+}
+html[lang='en'] .gan {
+  font-size: clamp(12px, 3.4vw, 22px);
+}
+
+/* ---------- Punjabi order: parents' names first, then "our son" ---------- */
+html[lang='pa'] .parents {
+  order: 4;
+}
+html[lang='pa'] .lineage {
+  order: 5;
+}
+.kick b {
+  color: var(--ink-d);
+  font-weight: 600;
+}
+
+/* ---------- tighter vertical rhythm in every language ---------- */
+.intro {
+  margin-top: 3.5%;
+  gap: clamp(7px, 2vw, 13px);
+}
+.kick {
+  line-height: 1.55;
+}
+html[lang='pa'] .kick {
+  line-height: 1.7;
+}
+html[lang='en'] .kick {
+  line-height: 1.5;
+}
+.lineage {
+  line-height: 1.6;
+  padding-top: 2px;
+}
+html[lang='pa'] .lineage {
+  line-height: 1.7;
+}
+html[lang='en'] .lineage {
+  line-height: 1.5;
+}
+.parents {
+  line-height: 1.45;
+}
+html[lang='pa'] .parents {
+  line-height: 1.6;
+}
+.outro .line {
+  line-height: 1.65;
+}
+html[lang='pa'] .outro .line {
+  line-height: 1.75;
+}
+html[lang='en'] .outro .line {
+  line-height: 1.5;
+}
+.band {
+  margin-top: 7%;
+}
+.photo {
+  margin-top: 4.5%;
+}
+.outro {
+  margin-top: 7.5%;
+}
+h2.sec {
+  margin: 10% 0 5%;
+}
+.card {
+  margin-bottom: 7%;
+}
+.sign {
+  margin-top: 6%;
+}
+.cdw {
+  margin-top: 9%;
+}
+.cdt {
+  margin-bottom: 4%;
+}
+
+/* ---------- larger language toggle ---------- */
+.lang {
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 14px;
+  padding: 4px;
+}
+.lang::before {
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+}
+.lang button {
+  font-size: 17px;
+  min-width: 60px;
+  min-height: 44px;
+  padding: 8px 0;
+  letter-spacing: 0.03em;
+}
+
+/* pots are driven by GSAP while motion is on: own compositor layer so the shadow is never repainted mid-swing */
+html.mo .matki {
+  animation: none;
+  opacity: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (hover: none) {
+  .lang {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+html {
+  touch-action: manipulation;
+}
+/* ---------- event cards: text always fits inside the golden frame (any phone, any text-size setting) ---------- */
+html main .card .in {
+  --u: calc(var(--k, 1) * 0.93cqw);
+  inset: 14% 19% 10.5%;
+}
+html main .card h3 {
+  font-size: calc(5 * var(--u));
+}
+html[lang='en'] main .card h3 {
+  font-size: calc(4.3 * var(--u));
+}
+html main .card .d {
+  margin: calc(1 * var(--u)) 0 0;
+  font-size: calc(3.7 * var(--u));
+}
+html[lang='en'] main .card .d {
+  font-size: calc(3.3 * var(--u));
+}
+html main .card .t {
+  gap: calc(2.4 * var(--u));
+  margin: calc(1.3 * var(--u)) 0 0;
+  font-size: calc(4.2 * var(--u));
+}
+html[lang='en'] main .card .t {
+  font-size: calc(3.6 * var(--u));
+}
+html main .card .t::before,
+html main .card .t::after {
+  width: calc(7 * var(--u));
+}
+html main .card .v {
+  margin: calc(1.2 * var(--u)) 0 0;
+  font-size: calc(3.1 * var(--u));
+}
+html main .card .v::first-line {
+  font-size: calc(3.7 * var(--u));
+}
+html[lang='en'] main .card .v {
+  font-size: calc(2.9 * var(--u));
+}
+html[lang='en'] main .card .v::first-line {
+  font-size: calc(3.4 * var(--u));
+}
+html main .acts {
+  margin-top: calc(1.6 * var(--u));
+  gap: calc(2 * var(--u));
+}
+html main .card a {
+  font-size: calc(3 * var(--u));
+  padding: calc(0.6 * var(--u)) calc(3.2 * var(--u));
+}
+/* slimmer language pill */
+.lang button {
+  font-size: 15px;
+  min-width: 54px;
+  min-height: 40px;
+  padding: 6px 0;
+}
+
+/* welcome screen: pure CSS timing, so it always leaves even if scripts fail */
+#wel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 38%, #fffdf5, #fff3d8 55%, #ffe8bb);
+  border-radius: 0 0 50% 50%/0 0 0 0;
+  animation: wLift 0.75s cubic-bezier(0.7, 0, 0.2, 1) 2.75s forwards;
+}
+html.wl #wel {
+  display: flex;
+}
+#wel i {
+  display: none;
+}
+#wel .wc {
+  position: relative;
+  padding: 0 24px;
+  animation: wOut 0.5s ease-in 2.65s forwards;
+}
+#wel .wr {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#wel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+#wel circle {
+  fill: none;
+  stroke: #d98200;
+  stroke-width: 1.4;
+  stroke-dasharray: 302;
+  stroke-dashoffset: 302;
+  animation: wDraw 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+#wel circle + circle {
+  stroke-width: 0.6;
+  animation-delay: 0.12s;
+}
+#wel img {
+  width: 62px;
+  height: 62px;
+  animation: wPop 0.65s cubic-bezier(0.34, 1.45, 0.64, 1) 0.1s both;
+}
+#wel p {
+  margin: 0;
+  animation: wRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#wel .w1 {
+  color: #b56200;
+  font-weight: 600;
+  font-size: 16px;
+  animation-delay: 0.15s;
+}
+#wel .w2 {
+  color: #e08f00;
+  font-weight: 800;
+  font-size: clamp(30px, 9vw, 48px);
+  line-height: 1.5;
+  animation-delay: 0.28s;
+}
+#wel .w3 {
+  color: #8a4a06;
+  font-weight: 600;
+  font-size: 15px;
+  animation-delay: 0.42s;
+}
+#wel .wr {
+  width: min(212px, 56vw);
+  height: min(212px, 56vw);
+  margin-bottom: 22px;
+}
+#wel .wr::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffd56b66, #ffd56b00);
+  animation: wGlow 1.2s ease-out 0.1s both;
+}
+#wel .ic {
+  position: relative;
+  width: 64%;
+  height: 64%;
+  animation: wIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+#wel .ic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: none;
+  filter: drop-shadow(0 5px 8px #b5620040);
+}
+#wel .ic b {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--g) center/contain no-repeat;
+  mask: var(--g) center/contain no-repeat;
+  background: linear-gradient(110deg, #fff0 40%, #fffbe6 50%, #fff0 60%) 130% 0/300% 100% no-repeat;
+  animation: wShine 0.8s ease-in-out 0.8s forwards;
+}
+@keyframes wIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.82);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+@keyframes wGlow {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes wShine {
+  to {
+    background-position: -30% 0;
+  }
+}
+@keyframes wDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wPop {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+  }
+}
+@keyframes wRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+}
+@keyframes wOut {
+  to {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+@keyframes wLift {
+  45% {
+    border-radius: 0 0 50% 50%/0 0 14% 14%;
+  }
+  100% {
+    transform: translateY(-102%);
+    border-radius: 0 0 50% 50%/0 0 8% 8%;
+    visibility: hidden;
+  }
+}
+/* smooth squash toggle */
+.lang::before {
+  transition: transform 0.5s cubic-bezier(0.45, 0, 0.2, 1) !important;
+}
+.lang.sq::before {
+  animation: sqPill 0.6s ease-in-out;
+}
+@keyframes sqPill {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  35% {
+    scale: 1.24 0.78;
+  }
+  68% {
+    scale: 0.95 1.06;
+  }
+  86% {
+    scale: 1.02 0.98;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang.sq::before {
+    animation: none;
+  }
+}
+
+/* gold reading-progress line (only where the browser can do it without scripts) */
+#prog {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  #prog {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 25;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, #f8b73a, #d98200);
+    animation: prog linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes prog {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* when scrolling back up, content arrives from above */
+@keyframes mDown {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    translate: 0 -0.6em;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-40% -12% -40% -12%);
+    translate: 0 0;
+  }
+}
+@keyframes mCardDn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, -34px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+  }
+}
+html.mo.mt .fu.go:is(p, h3, b, span):not(h1) {
+  animation-name: mDown;
+}
+html.mo .card.fu.go:nth-of-type(n) {
+  animation-name: mCardDn;
+}
+/* one light sweep across each card and button as it arrives */
+@keyframes cSweep {
+  from {
+    background-position: -150% 0;
+  }
+  to {
+    background-position: 150% 0;
+  }
+}
+html.mo .card.go::after {
+  animation: cSweep 1.3s ease calc(var(--d, 0ms) + 600ms) 1;
+}
+html.mo .card .in > .acts.go a::after {
+  animation: cSweep 1.1s ease calc(var(--d, 0ms) + 700ms) 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #wel,
+  #prog {
+    display: none !important;
+  }
+}

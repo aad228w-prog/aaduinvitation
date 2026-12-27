@@ -1,0 +1,179 @@
+.ofs *,
+.ofs *::before,
+.ofs *::after {
+  animation-play-state: paused !important;
+}
+#mask,
+.mhalo {
+  display: none !important;
+}
+
+html .matki {
+  opacity: 1 !important;
+}
+html .matki {
+  animation-name: pendulum, pendulum;
+}
+html.mo .matki {
+  animation: none;
+}
+.mid,
+.mid *,
+html.mo .lang {
+  animation: none !important;
+}
+
+html .top .matki {
+  transform-origin: 50% 0;
+  rotate: none !important;
+  will-change: transform;
+  animation: potSwing 2.8s cubic-bezier(0.37, 0, 0.63, 1) -1.4s infinite alternate !important;
+}
+html .top .matki.r {
+  animation-direction: alternate-reverse !important;
+}
+html .ofs .matki {
+  animation-play-state: paused !important;
+}
+@keyframes potSwing {
+  from {
+    transform: translateZ(0) rotate(-3.2deg);
+  }
+  to {
+    transform: translateZ(0) rotate(3.2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .top .matki {
+    animation: none !important;
+  }
+}
+
+html:root .gan {
+  font-size: clamp(16px, 4.5vw, 27px);
+}
+html:root[lang='en'] .gan {
+  font-size: clamp(13px, 3.6vw, 23px);
+}
+html:root .gan {
+  gap: 1.5px;
+}
+html:root .gan img {
+  width: 6%;
+  min-width: 17px;
+}
+@media (max-width: 420px) {
+  html:root .gan span {
+    display: none;
+  }
+}
+/* quicker, smooth pot swing */
+@keyframes potSwingFast {
+  from {
+    transform: translateZ(0) rotate(-5deg);
+  }
+  to {
+    transform: translateZ(0) rotate(5deg);
+  }
+}
+html:root .top .matki {
+  animation: potSwingFast 1.5s cubic-bezier(0.37, 0, 0.63, 1) -0.75s infinite alternate !important;
+}
+html:root .top .matki.r {
+  animation-direction: alternate-reverse !important;
+}
+html:root.ofs .top .matki {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root .top .matki {
+    animation: none !important;
+  }
+}
+
+html:root .gan img {
+  width: clamp(20px, 6.2vw, 34px);
+  min-width: 0;
+  height: auto;
+  flex: none;
+  opacity: 1;
+}
+html:root .gan,
+html:root .gan b,
+html:root .gan span {
+  color: #fea401 !important;
+  -webkit-text-fill-color: #fea401 !important;
+  background: none !important;
+  opacity: 1;
+}
+html:root .gan {
+  gap: 5px;
+}
+
+html:root .gan img:last-of-type {
+  scale: -1 1;
+}
+
+/* Circle reveal after the welcome screen */
+html #wel {
+  animation: none;
+  border-radius: 0;
+}
+#wel .wc {
+  animation: none;
+  transition: opacity 0.22s ease;
+}
+#wel.cr {
+  pointer-events: none;
+  background: none;
+}
+.rv-cv {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 59;
+  pointer-events: none;
+}
+#wel.cr .wc {
+  opacity: 0;
+}
+/* hero enters once the circle has opened */
+html .top .matki {
+  transition: translate 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html .top .matki.r {
+  transition-delay: 0.12s;
+}
+html .top .gan {
+  transition:
+    opacity 0.9s ease 0.35s,
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+html.hw .top .matki {
+  translate: 0 -140%;
+  transition: none;
+}
+html.hw .top .gan {
+  opacity: 0;
+  translate: 0 18px;
+  transition: none;
+}
+
+/* Rising lines + parallax */
+html body #pg .rl {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  opacity: 0 !important;
+  translate: 0 36px !important;
+  transition:
+    opacity 0.8s ease,
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html body #pg .rl.up {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+}
